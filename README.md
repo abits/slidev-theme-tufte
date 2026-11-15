@@ -37,7 +37,6 @@ These are the slides of [`example.md`](example.md), which also serves as a quick
 ![Section](screenshots/7.png)
 ![Code](screenshots/8.png)
 ![Mermaid diagram](screenshots/9.png)
-![Header and footer](screenshots/10.png)
 
 ## The ideas behind it
 
@@ -45,7 +44,7 @@ Tufte's central argument is simple: a slide, a chart or a page exists to show ev
 
 ### Show the data
 
-The content gets the whole slide. There are no logos, footers, page numbers, progress bars or background images, and slide transitions are switched off. If something moves on screen, it should be because the data changed, not because the software wanted to show off.
+The content gets the whole slide. There are no logos, progress bars or background images, and slide transitions are switched off. By default there are no headers, footers or page numbers either; the theme offers them as an option (see [Header and footer](#header-and-footer)), but Tufte would leave them out. If something moves on screen, it should be because the data changed, not because the software wanted to show off.
 
 ### Spend the ink on data
 
@@ -184,6 +183,8 @@ You can add an optional line underneath, which is set in grey.
 
 ### Header and footer
 
+This feature sits uneasily with the rest of the theme. Tufte discourages anything on a slide that does not carry evidence, and running heads are exactly that kind of furniture: they repeat on every slide and say nothing about the content. The theme offers them anyway, because real decks sometimes need them, but keeps them off by default, and the example deck and the screenshots above do without them. Before you turn them on, ask whether your audience needs them at all. A page number helps when people want to refer back to a slide in questions, and an author line helps when slides get passed around as a PDF. If neither is the case, leave them out.
+
 Like the running heads in a book, the theme can show a small line of text at the top and at the bottom of each slide, for example the title of the talk, your name or the page number. Both lines are optional, and each has a left and a right part, both of which are optional too. You set them up once in the headmatter:
 
 ```yaml
@@ -203,9 +204,7 @@ themeConfig:
 
 The lines are set in small caps in grey, with no rules or boxes around them, so they help with orientation without drawing attention away from the content. The first slide and slides with the `cover` layout never show them, just as a book's title page has no running head. `section` slides leave them out as well, the way chapter openings do in a book, but you can turn them back on with `header: true` or `footer: true` in the slide's frontmatter. On any other slide, `header: false` or `footer: false` hides them.
 
-![A slide with header and footer](screenshots/10.png)
-
-Here is the configuration used in the example deck. The text in each part is plain text, so you can write anything there, for example the name of a conference or a date. If a value contains a colon or starts with `{`, put it in quotes, as YAML requires:
+The text in each part is plain text, so you can write anything there, for example the name of a conference or a date. If a value contains a colon or starts with `{`, put it in quotes, as YAML requires:
 
 ```yaml
 themeConfig:
@@ -227,10 +226,6 @@ footer: true
 
 # Results
 ```
-
-![A section slide that shows its footer](screenshots/7.png)
-
-Tufte himself would probably ask whether your audience needs them at all. A page number helps when people want to refer back to a slide in questions, and an author line helps when slides get passed around as a PDF. If neither is the case, leave them out.
 
 ### Components
 
