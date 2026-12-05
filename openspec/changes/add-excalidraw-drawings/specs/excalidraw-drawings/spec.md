@@ -51,15 +51,34 @@ The drawing SHALL be drawn on the slide's background: a full-canvas background r
 - **THEN** the drawing keeps its own background
 
 ### Requirement: Local and inert
-The inlined SVG SHALL NOT contain scripts, event-handler attributes, references to remote URLs or remote `@font-face` rules, and its text SHALL use the theme's local serif unless the SVG embeds the font as data.
+The inlined SVG SHALL NOT contain scripts, event-handler attributes, references to remote URLs or remote `@font-face` rules, and its text SHALL keep the font family the drawing was made with.
 
 #### Scenario: Remote font in the export
 - **WHEN** the SVG contains an `@font-face` rule with an `https://` source
-- **THEN** the rule is removed and the text uses the theme's serif
+- **THEN** the rule is removed and the text renders in the bundled font of the same family
 
 #### Scenario: Script in the SVG
 - **WHEN** the SVG contains a `<script>` element or an `onload` attribute
 - **THEN** both are removed
+
+### Requirement: Excalidraw fonts ship with the theme
+The theme package SHALL include every font family that Excalidraw ships as a font file, as Latin-subset files with the SIL Open Font License texts, and SHALL declare them with `@font-face` rules that point only at those local files. A font file SHALL be requested only when text on a slide uses that family.
+
+#### Scenario: Offline
+- **WHEN** a deck with a drawing is shown with no network access
+- **THEN** the drawing's text renders in its Excalidraw font
+
+#### Scenario: Only used fonts load
+- **WHEN** a slide's drawing uses Excalifont and no other family
+- **THEN** no other Excalidraw font file is requested
+
+#### Scenario: PDF export
+- **WHEN** the deck is exported to PDF
+- **THEN** the drawing's text is set in the same fonts as on screen
+
+#### Scenario: Licence texts
+- **WHEN** the package is packed
+- **THEN** it contains the OFL text for each bundled family
 
 ### Requirement: Accessible figure
 The figure SHALL expose the drawing as an image with an accessible name taken from the alt text, or else from the caption, or else from the file name.
