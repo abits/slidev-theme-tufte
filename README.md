@@ -24,6 +24,17 @@ npm install slidev-theme-tufte
 
 The theme requires Slidev 52 or later. The Slidev documentation explains [how themes work](https://sli.dev/guide/theme-addon#use-theme) in more detail.
 
+## Slides from Obsidian notes
+
+You can write a deck as a note in an [Obsidian](https://obsidian.md) vault and present that note directly. The theme understands the Obsidian syntax a note usually contains, so the same file reads well in Obsidian and becomes Tufte slides in Slidev:
+
+- `![[chart.png|480]]` embeds an image from anywhere in the vault, and `![[Other note#Heading]]` the text of another note;
+- `[[Note|text]]` becomes plain text, since a slide cannot open a note;
+- `> [!note] Title` callouts are set like quotations with a small-caps label, without boxes or icons;
+- `==highlights==` use the theme's `<mark>`, and `%%comments%%` are left out.
+
+Put Slidev and the theme into a hidden `.slidev` folder in the vault, then preview the note inside Obsidian with the community plugin [Slidev](https://community.obsidian.md/plugins/slidev), or run `npx slidev "../Talks/My talk.md"` from that folder to present and export it. [`docs/obsidian.md`](docs/obsidian.md) walks through the setup, compares the two ways and explains how to write a note that works as a deck. [`examples/vault`](examples/vault) is a small vault to try it with.
+
 ## Screenshots
 
 These are the slides of [`example.md`](example.md), which also serves as a quick tour of everything the theme can do.
@@ -349,6 +360,8 @@ Both fonts also come with TeX Live. If they are missing, the theme falls back to
 
 To work on the theme, run `npm install` and then `npm run dev`. This opens `example.md` in the browser, and any changes you make to it or to `styles/tufte.css` show up immediately.
 
+The Obsidian support lives in `setup/obsidian.ts`. `npm test` runs its tests with Node's built-in test runner (Node 22.18 or later). To try it in a real deck, run `npx slidev "examples/vault/Talks/Response times.md"` from the repository, after changing `theme: tufte` to `theme: ../../..` in that note so it uses your working copy.
+
 `npm run export` creates `example.pdf`, and `npm run screenshot` regenerates the PNG files in `screenshots/`. Both need Playwright's Chromium, which you can install with `npx playwright install chromium`. If you would rather use a browser that is already on your system, pass its path, for example `npm run screenshot -- --executable-path /usr/bin/chromium`.
 
 ## Releasing
@@ -366,6 +379,7 @@ The paper and ink colours (`#fffff8`, `#111`) and the Palatino fallback fonts ar
 
 The theme does not include any third-party code or fonts. It refers to the following by name only, and they are installed and licensed separately:
 
+- [Obsidian](https://obsidian.md) and the community plugin [Slidev for Obsidian](https://github.com/nirtamir2/obsidian-slidev) by Nir Tamir, MIT license, which the Obsidian guide recommends but the theme does not depend on
 - [Slidev](https://github.com/slidevjs/slidev), MIT license, which also provides [Shiki](https://github.com/shikijs/shiki) (MIT) with its `min-light` theme and [Mermaid](https://github.com/mermaid-js/mermaid) (MIT)
 - [TeX Gyre Pagella](https://www.gust.org.pl/projects/e-foundry/tex-gyre/pagella), GUST Font License
 - [DejaVu fonts](https://dejavu-fonts.github.io/License.html), Bitstream Vera license with public domain changes

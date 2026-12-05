@@ -13,6 +13,7 @@
     "slidev",
     "tufte",
     "presentation",
+    "obsidian",
     "slides",
     "data-visualization",
     "sparkline"
@@ -31,7 +32,8 @@
     "dev": "slidev example.md",
     "build": "slidev build example.md",
     "export": "slidev export example.md --per-slide",
-    "screenshot": "slidev export example.md --format png --output screenshots"
+    "screenshot": "slidev export example.md --format png --output screenshots",
+    "test": "node --test test/obsidian.test.ts"
   },
   "devDependencies": {
     "@slidev/cli": "53.1.0",

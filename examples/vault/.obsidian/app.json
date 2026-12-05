@@ -1,0 +1,4 @@
+{
+  "attachmentFolderPath": "Attachments",
+  "userIgnoreFilters": ["node_modules/"]
+}
