@@ -362,6 +362,8 @@ To work on the theme, run `npm install` and then `npm run dev`. This opens `exam
 
 The Obsidian support lives in `setup/obsidian.ts`. `npm test` runs its tests with Node's built-in test runner (Node 22.18 or later). To try it in a real deck, run `npx slidev "examples/vault/Talks/Response times.md"` from the repository, after changing `theme: tufte` to `theme: ../../..` in that note so it uses your working copy.
 
+Larger changes are planned with [OpenSpec](https://github.com/Fission-AI/OpenSpec) (`openspec/`) and worked on by a small team of Claude Code sub-agents; [`docs/team.md`](docs/team.md) describes the flow. `make lint-md` checks the Markdown, and `make sync-issues` mirrors the tasks of an OpenSpec change into GitHub Issues.
+
 `npm run export` creates `example.pdf`, and `npm run screenshot` regenerates the PNG files in `screenshots/`. Both need Playwright's Chromium, which you can install with `npx playwright install chromium`. If you would rather use a browser that is already on your system, pass its path, for example `npm run screenshot -- --executable-path /usr/bin/chromium`.
 
 ## Releasing
