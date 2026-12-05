@@ -3,3 +3,7 @@ dist/
 *.pdf
 .slidev/
 logs/
+
+# Env
+.env
+.env.local
