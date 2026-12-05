@@ -32,6 +32,13 @@ The Makefile has two targets (`lint-md`, `sync-issues`); everything else is an n
 - **Publish is separate and needs `CONFIRM=yes`.** It runs `npm pack --dry-run` first so the file list is always printed. The tag guard (`git describe --exact-match --tags HEAD` plus `git ls-remote --tags origin`) stops publishing an unreleased commit. npm login is not scripted: the `npm publish` error is clear, and secrets stay out of the Makefile.
 - **Tool checks via a tiny `need` function:** `need = @command -v $(1) >/dev/null || { echo "$(1) is required: $(2)"; exit 1; }`, used by `sync-issues`, the spec targets and `release`.
 
+## Verified (tasks 1.1, 1.2)
+
+- `slidev --theme ../../..` takes a path on 53.1.0: run from `examples/vault/Talks`, it serves `Response times.md` with this working copy's styles and leaves the note's `theme: tufte` untouched. No fallback needed.
+- `npm ci` installs cleanly from the current `package-lock.json` (669 packages). With `node_modules: package-lock.json` plus `touch $@`, a second run skips the install and a newer lock file triggers it again.
+- `make dev` calls `npx slidev $(DECK)` instead of `npm run dev`, because the npm script fixes `example.md` as the entry; with the default `DECK` it runs the same command.
+- `make check` needed `openspec/.markdownlint.yaml`: OpenSpec writes requirement and scenario headings with their text directly below, which MD022 and MD032 reject. The file extends the root config and switches off only those two rules under `openspec/`.
+
 ## Risks / Trade-offs
 
 - [A guard blocks a legitimate release] → Each message names the fix; `npm version` and `npm publish` still work directly, so the repo is never stuck.
