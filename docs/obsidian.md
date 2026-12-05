@@ -49,7 +49,7 @@ The community plugin [Slidev](https://community.obsidian.md/plugins/slidev) by N
 
 The plugin imports your note into a temporary entry file inside `.slidev` and allows Slidev's server to read files from the vault, which is how embedded images in other folders reach the slides. Buttons above the preview open the deck, or its presenter view, in your browser.
 
-Keep the Slidev version that Quick setup installs (52.17 with version 0.2.0 of the plugin). In a test with Slidev 53.1.0, the plugin's way of importing the note left the slides empty because of an error inside Slidev, while the theme itself works with both versions.
+Keep the Slidev version that Quick setup installs (52.17.0 with version 0.2.0 of the plugin), and do not run `npm update` in `.slidev`. With Slidev 52.20.1 and 53.2.1, the preview stays empty, with this theme and with Slidev's default theme alike: the plugin marks the first slide of its temporary entry file as `disabled`, and newer Slidev versions fail on that. The theme itself works with all of these versions when Slidev is started from a terminal.
 
 ### Option B: Slidev from a terminal
 
