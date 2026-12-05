@@ -26,8 +26,9 @@ My vault/
 │   └── median by release.png
 ├── Notes/
 │   └── Measurement.md
-└── Talks/
-    └── Response times.md ← the deck
+├── Talks/
+│   └── Response times.md ← the deck
+└── pnpm-workspace.yaml  ← only for the Obsidian plugin, see below
 ```
 
 You need [Node.js](https://nodejs.org) 20.19, or 22.12 or later, and the two fonts listed under [Fonts](../README.md#fonts) in the README. Then there are two ways to work, which you can also combine.
@@ -45,11 +46,24 @@ The community plugin [Slidev](https://community.obsidian.md/plugins/slidev) by N
    npm install slidev-theme-tufte
    ```
 
-4. Open a note whose properties contain `theme: tufte` and run the command **Slidev: Open presentation view** (or click the ribbon icon).
+4. Mark the vault as Slidev's workspace (see below for why) by creating a file `pnpm-workspace.yaml` at the top of the vault:
+
+   ```bash
+   cd "/path/to/My vault"
+   echo 'packages: []' > pnpm-workspace.yaml
+   ```
+
+5. Open a note whose properties contain `theme: tufte` and run the command **Slidev: Open presentation view** (or click the ribbon icon).
 
 The plugin imports your note into a temporary entry file inside `.slidev` and allows Slidev's server to read files from the vault, which is how embedded images in other folders reach the slides. Buttons above the preview open the deck, or its presenter view, in your browser.
 
-Keep the Slidev version that Quick setup installs (52.17.0 with version 0.2.0 of the plugin), and do not run `npm update` in `.slidev`. With Slidev 52.20.1 and 53.2.1, the preview stays empty, with this theme and with Slidev's default theme alike: the plugin marks the first slide of its temporary entry file as `disabled`, and newer Slidev versions fail on that. The theme itself works with all of these versions when Slidev is started from a terminal.
+#### Why the vault needs `pnpm-workspace.yaml`
+
+Since version 52.17.1, Slidev imports a Markdown file with `src:` only if it lies inside the project or its workspace, and rejects it with the error *Imported markdown escapes the project root* otherwise. The plugin's temporary entry file sits in `.slidev` and imports your note from outside that folder, so without the marker the import is dropped and the preview stays empty, whatever the theme. Version 0.2.0 of the plugin pins Slidev 52.17.0, which predates the check, but any update of Slidev in `.slidev` brings it in.
+
+Slidev takes the nearest folder above the project that contains a `pnpm-workspace.yaml` (or a `package.json` with `workspaces`) as the workspace. The file above therefore makes the whole vault the workspace, and the import is allowed again. With it, the example vault works through the plugin's way of starting Slidev with Slidev 52.17.0, 52.20.1 and 53.2.1. The file has no other effect on npm, and Obsidian does not list `.yaml` files unless *Detect all file extensions* is switched on. It does mean that `src:` imports and code snippets in a deck may read any file in the vault, but the plugin already lets Slidev's server read the vault, so little changes. If you install the packages in `.slidev` with pnpm instead of npm, pnpm will treat the vault as a workspace too.
+
+This is a workaround for a mismatch between the plugin and newer versions of Slidev; it belongs in the plugin, and may become unnecessary with a later version of it.
 
 ### Option B: Slidev from a terminal
 
