@@ -49,9 +49,9 @@ screenshot: node_modules ## Re-render screenshots/: CHROMIUM=path to use a syste
 vault: node_modules ## Serve the example vault's talk with this working copy as theme: PORT=
 	cd "examples/vault/Talks" && npx slidev "Response times.md" --theme ../../.. $(port_flag)
 
-clean: ## Remove build output and exported PDFs
+clean: ## Remove build output and the PDFs exported into the repository root
 	rm -rf dist
-	find . -name '*.pdf' -not -path './node_modules/*' -delete
+	rm -f *.pdf
 
 clean-all: clean ## Also remove node_modules
 	rm -rf node_modules
