@@ -16,7 +16,7 @@
 
 - [x] 3.1 Add `test`, keep `lint-md` as is, add `check` (test, lint-md, build) and verify a deliberately failing test stops `make check` before `build`, then revert it.
 - [x] 3.2 Add `spec-validate` and `spec-list` using `openspec`, and `sync-issues` using the `need` helper for `gh`, `jq` and `openspec`. Verify a PATH without `openspec` gives the named-tool error.
-- [ ] 3.3 Update `AGENTS.md` (Commands), `CLAUDE.md`, `.claude/rules/pre-commit-checklist.md` and `docs/team.md` to name make targets, and add `make check` and `make test` to the allow list in `.claude/settings.json`. Verify with `grep -rn "npm run" README.md AGENTS.md CLAUDE.md docs .claude/rules` that none remain as instructions.
+- [x] 3.3 Update `AGENTS.md` (Commands), `CLAUDE.md`, `.claude/rules/pre-commit-checklist.md` and `docs/team.md` to name make targets, and add `make check` and `make test` to the allow list in `.claude/settings.json`. Verify with `grep -rn "npm run" README.md AGENTS.md CLAUDE.md docs .claude/rules` that none remain as instructions.
 
 ## 4. Publishing
 
