@@ -2,7 +2,7 @@
 
 ## 1. Confirm how a layout reads the note
 
-- [ ] 1.1 Spike in a throwaway slide: read the slide's own note from inside a layout by page number (via `useSlideInfo`, or `$slidev.nav`) and verify it is correct in the dev server, on the overview page and in `npx slidev export`, for both Slidev 52.x and the pinned 53.1.0. Record the working lookup in design.md.
+- [x] 1.1 Spike in a throwaway slide: read the slide's own note from inside a layout by page number (via `useSlideInfo`, or `$slidev.nav`) and verify it is correct in the dev server, on the overview page and in `npx slidev export`, for both Slidev 52.x and the pinned 53.1.0. Record the working lookup in design.md.
 
 ## 2. The layout
 
