@@ -2,6 +2,8 @@ default: true
 
 MD013: false   # line-length off
 MD033: false   # inline HTML allowed (kept off so intend.md prompts render)
+MD024: false   # duplicate headings allowed (README: ideas and usage both have "Small multiples")
+MD060: false   # table column style off
 MD041:         # first line must be H1 ...
   # ... unless front matter names the file, as Claude Code agents, commands,
   # and skills do.
