@@ -20,13 +20,13 @@
 
 ## 4. Publishing
 
-- [ ] 4.1 Add `pack` (`npm pack --dry-run`) and `release` with the guards in the order of design.md. Verify each guard in a scratch clone: invalid `BUMP`, dirty tree, wrong branch, behind remote, failing check each stop with their message, without changing `package.json`.
-- [ ] 4.2 Add `publish` with the dry-run listing, the `CONFIRM=yes` guard and the pushed-tag guard. Verify without `CONFIRM`, on an untagged commit, and (against a scratch remote, with `npm publish --dry-run` substituted) the success path.
+- [x] 4.1 Add `pack` (`npm pack --dry-run`) and `release` with the guards in the order of design.md. Verify each guard in a scratch clone: invalid `BUMP`, dirty tree, wrong branch, behind remote, failing check each stop with their message, without changing `package.json`.
+- [x] 4.2 Add `publish` with the dry-run listing, the `CONFIRM=yes` guard and the pushed-tag guard. Verify without `CONFIRM`, on an untagged commit, and (against a scratch remote, with `npm publish --dry-run` substituted) the success path.
 - [x] 4.3 Rewrite the README Releasing section as `make release BUMP=…` then `make publish CONFIRM=yes`, add the release exception to `.claude/rules/git-hygiene.md`, and verify `make lint-md` passes.
 
 ## 5. Integration
 
-- [ ] 5.1 From a fresh clone, run `make`, `make check`, `make vault` and `make pack` with no other command and verify they all work; confirm the spec requirements by walking the scenarios once.
+- [x] 5.1 From a fresh clone, run `make`, `make check`, `make vault` and `make pack` with no other command and verify they all work; confirm the spec requirements by walking the scenarios once.
 
 ## Workflow follow-up
 
