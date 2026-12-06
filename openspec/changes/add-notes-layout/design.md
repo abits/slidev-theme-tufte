@@ -46,6 +46,11 @@ A throwaway deck with three slides (a note with Markdown, a plain note, no note)
 | `slidev export` (PDF, system Chromium) | yes | yes |
 | `slidev build`, served statically | yes | yes |
 
+## Implementation notes
+
+- Note markup (bold, links, lists) already renders like margin text with the existing `.margin` rules, so `styles/tufte.css` is unchanged (task 2.2).
+- `screenshots/10.png` was exported into a scratch folder and copied in, not regenerated with `npm run screenshot`, because Slidev deletes the output folder first and would remove `screenshots/obsidian.png` (#44).
+
 `slidev build --without-notes` empties `noteHTML`, so the layout then falls back to no margin, which matches the fallback below.
 
 ## Risks / Trade-offs

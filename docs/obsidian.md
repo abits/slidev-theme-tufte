@@ -151,7 +151,7 @@ A few habits keep a note readable in both places:
 - **`---` starts a new slide.** Obsidian draws it as a horizontal rule, so the note reads as sections divided by rules. Leave an empty line above it: in Markdown, a line of text directly above `---` turns into a heading.
 - **Write a slide's frontmatter as a `yaml` code block.** Slidev accepts `layout: statement` either between two `---` lines or as a ` ```yaml ` block right after the slide break. Obsidian shows the first form as a stray heading and the second as a tidy code block, so use the second.
 - **`::margin::` works as everywhere in this theme.** In Obsidian it is just a line of text that separates the slide's text from its margin note.
-- **Speaker notes go into an HTML comment at the end of the slide**, `<!-- like this -->`. Obsidian hides those in reading view too. Obsidian comments, `%% like this %%`, are removed from the slides altogether.
+- **Speaker notes go into an HTML comment at the end of the slide**, `<!-- like this -->`. Obsidian hides those in reading view too. On a slide with `layout: notes`, that comment is printed in the margin instead, so the exported deck works as a handout. Obsidian comments, `%% like this %%`, are removed from the slides altogether.
 - **The theme's components work in notes.** `<Sparkline>` and `<Bars>` appear as text in Obsidian's editor and are drawn on the slides.
 
 ## What the theme translates
