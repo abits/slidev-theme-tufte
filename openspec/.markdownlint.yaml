@@ -1,0 +1,4 @@
+# OpenSpec writes requirement and scenario headings with their text directly below.
+extends: ../.markdownlint.yaml
+MD022: false   # blanks around headings
+MD032: false   # blanks around lists

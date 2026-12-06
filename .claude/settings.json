@@ -3,9 +3,7 @@
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "0"
   },
   "permissions": {
-    "allow": [
-      "Bash(make lint-md:*)"
-    ]
+    "allow": ["Bash(make lint-md:*)", "Bash(make check:*)", "Bash(make test:*)"]
   },
   "hooks": {
     "PostToolUse": [

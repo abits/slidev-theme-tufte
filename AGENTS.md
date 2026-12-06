@@ -16,10 +16,13 @@ Read `intend.md` for the current problem, goals, and constraints before proposin
 
 ## Commands
 
-- `npm run dev` serves `example.md`; `npm run build` builds it.
-- `npm test` runs the tests.
-- `npm run screenshot` re-renders `screenshots/`.
-- `make lint-md` lints prose (`markdownlint-cli2`).
+`make` lists every target; use the targets, not raw `npm run` commands.
+
+- `make dev` serves `example.md`; `make build` builds it; `make vault` serves the example vault's talk.
+- `make test` runs the tests; `make lint-md` lints prose (`markdownlint-cli2`); `make check` runs both plus the build.
+- `make screenshot` re-renders `screenshots/`.
+- `make spec-validate` validates the OpenSpec changes and specs.
+- `make release BUMP=…` and `make publish CONFIRM=yes` cut and publish a release; run them only when the user asks.
 
 ## Workflow
 

@@ -358,20 +358,20 @@ Both fonts also come with TeX Live. If they are missing, the theme falls back to
 
 ## Contributing
 
-To work on the theme, run `npm install` and then `npm run dev`. This opens `example.md` in the browser, and any changes you make to it or to `styles/tufte.css` show up immediately.
+Every workflow of this repository is a `make` target, and `make` on its own lists them. Targets install the dependencies first when they are missing or older than `package-lock.json`. GNU make and a POSIX shell are assumed.
 
-The Obsidian support lives in `setup/obsidian.ts`. `npm test` runs its tests with Node's built-in test runner (Node 22.18 or later). To try it in a real deck, run `npx slidev "examples/vault/Talks/Response times.md"` from the repository, after changing `theme: tufte` to `theme: ../../..` in that note so it uses your working copy.
+To work on the theme, run `make dev`. This opens `example.md` in the browser, and any changes you make to it or to `styles/tufte.css` show up immediately. `make dev DECK=other.md PORT=3031` serves another deck or port.
 
-Larger changes are planned with [OpenSpec](https://github.com/Fission-AI/OpenSpec) (`openspec/`) and worked on by a small team of Claude Code sub-agents; [`docs/team.md`](docs/team.md) describes the flow. `make lint-md` checks the Markdown, and `make sync-issues` mirrors the tasks of an OpenSpec change into GitHub Issues.
+The Obsidian support lives in `setup/obsidian.ts`. `make test` runs its tests with Node's built-in test runner (Node 22.18 or later). To try it in a real deck, run `make vault`, which serves `examples/vault/Talks/Response times.md` with your working copy as its theme.
 
-`npm run export` creates `example.pdf`, and `npm run screenshot` regenerates the PNG files in `screenshots/`. Both need Playwright's Chromium, which you can install with `npx playwright install chromium`. If you would rather use a browser that is already on your system, pass its path, for example `npm run screenshot -- --executable-path /usr/bin/chromium`.
+Larger changes are planned with [OpenSpec](https://github.com/Fission-AI/OpenSpec) (`openspec/`) and worked on by a small team of Claude Code sub-agents; [`docs/team.md`](docs/team.md) describes the flow. `make spec-list` and `make spec-validate` show and check the changes in flight, and `make sync-issues` mirrors their tasks into GitHub Issues. Before a commit, `make check` runs the tests, the prose lint (`make lint-md`) and the build.
+
+`make export` creates a PDF of `example.md`, and `make screenshot` regenerates the PNG files in `screenshots/`. Both need Playwright's Chromium, which `make install-browser` installs. If you would rather use a browser that is already on your system, pass its path, for example `make screenshot CHROMIUM=/usr/bin/chromium`. `make clean` removes the build output and PDFs.
 
 ## Releasing
 
-1. Bump the version with `npm version patch` (or `minor` or `major`). This also creates a commit and a tag.
-2. Run `npm pack --dry-run` to check what goes into the package. It should only contain `components`, `layouts`, `setup`, `styles`, `slide-bottom.vue`, the README and the license.
-3. Push with `git push --follow-tags`. npmjs.com loads the screenshots in this README from the GitHub repository, so they need to be there.
-4. Publish with `npm publish`. You need to run `npm login` once beforehand.
+1. On an up-to-date `main` with a clean working tree, run `make release BUMP=patch` (or `minor` or `major`). It runs `make check`, bumps the version, creates the commit and tag, and pushes both. npmjs.com loads the screenshots in this README from the GitHub repository, so they need to be there.
+2. Run `make publish CONFIRM=yes`. It lists what goes into the package (only `components`, `layouts`, `setup`, `styles`, `slide-bottom.vue`, the README and the license), checks that the commit carries a pushed version tag, and publishes. You need to run `npm login` once beforehand. `make pack` shows the list without publishing.
 
 ## Credits and legal
 
