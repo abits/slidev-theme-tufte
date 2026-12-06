@@ -1,0 +1,45 @@
+# Design
+
+## Context
+
+- The theme names its fonts and loads none: `package.json` sets Slidev's `fonts.provider: none`, and `styles/tufte.css` has a fallback stack (`"TeX Gyre Pagella", "ETBembo", Palatino, …`). The README lists install commands for Arch, Debian and macOS.
+- Since `add-make-interface`, the Makefile is the one interface for every workflow; targets take options as make variables and list themselves in `make` help.
+- Licences: TeX Gyre Pagella is under the GUST Font License, which is legally identical to the LPPL 1.3c ([TUG](https://tug.org/fonts/licenses/gfl.html)); DejaVu under the Bitstream Vera licence; the Excalidraw families under the SIL OFL 1.1, except Comic Shanns (MIT). The obligations of these licences attach to redistribution. A user who downloads a font from its licensor receives it under that licence directly; this project only publishes a URL and a checksum.
+- Checked 2026-12-06 with fontTools on `@excalidraw/excalidraw` 0.18.1: the Latin files of the eight families total about 0.5 MB, the CJK family Xiaolai 13 MB. The package's files are not a clean source (see proposal.md), so each family is fetched from its own project.
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- One command makes a computer render the theme as intended, online and offline, in dev, build, PDF export and Obsidian.
+- Every byte installed is the one the upstream project published, verified by checksum.
+- This project distributes no font file.
+
+**Non-Goals:**
+
+- Installing fonts for users of the npm package automatically (`postinstall`, a CLI in the package). The README covers them.
+- Windows. The target fails with a message there; the README's manual steps apply.
+- Subsetting, converting or renaming fonts. Files are installed as published.
+- CJK and other non-Latin Excalidraw subsets (Xiaolai).
+
+## Decisions
+
+- **A make target, not `postinstall`.** pnpm 10 skips dependency lifecycle scripts by default ([Socket](https://socket.dev/blog/pnpm-10-0-0-blocks-lifecycle-scripts-by-default)) and npm 12 announced the same default ([Semgrep](https://semgrep.dev/blog/2026/rip-npm-postinstall-scripts-npm-v12-default-change)); a script would also need the network on every install and would write into `node_modules`, which a reinstall deletes. Alternative: a `bin` in the package (`npx slidev-theme-tufte fonts`). Rejected for now: it puts the manifest into the package and adds a CLI to maintain for a step the README can describe.
+- **Install as system fonts, not as `@font-face` files.** The files go to the user font folder: `$XDG_DATA_HOME/fonts/slidev-theme-tufte` (default `~/.local/share/fonts/slidev-theme-tufte`) on Linux, followed by `fc-cache`, and `~/Library/Fonts` on macOS. `FONTS_DIR=` overrides it. Chromium, which Slidev uses for export, and Obsidian's Electron both find system fonts, so `styles/` and `provider: none` stay as they are. Alternative: copy into the project and declare `@font-face` rules. Rejected: it works only in this clone and not for a deck in a vault.
+- **One manifest, `fonts.txt`.** One line per download: `sha256 url [member …]`, where members are paths inside a zip; a line without members is a single font file. `#` starts a comment, which names the family and its licence. Pinned release URLs (GitHub release assets, GUST's versioned zip), never "latest" or a CTAN mirror path that changes with each version. Alternative: JSON. Rejected: a shell script can read the plain format without `jq`.
+- **`scripts/fonts.sh` does the work**, the target only calls it, as `sync-issues` does. Steps per line: use `.cache/fonts/<sha256>` if it exists and matches, otherwise download with `curl -fL` to a temporary file and move it into the cache only after the checksum matches; then copy the file or unzip the members into `FONTS_DIR`. `sha256sum`, or `shasum -a 256` on macOS.
+- **Fail closed, per line.** A checksum mismatch or a missing member stops the run with a non-zero status, names the URL, and installs nothing from that line; lines already installed stay. Re-running is safe: installing overwrites files with the same bytes.
+- **Licence texts travel with the fonts.** Each archive's licence file is listed as a member and installed beside the fonts; for single-file downloads the manifest adds the licence file's URL as its own line.
+- **Check after install.** On Linux the target runs `fc-list` for each family name in the manifest comments and reports any that fontconfig does not see. On macOS it prints the folder instead.
+
+## Risks / Trade-offs
+
+- [An upstream URL disappears or a release is replaced] → The checksum fails loudly; the fix is a new line in `fonts.txt`. The cache keeps working computers working.
+- [Upstream builds differ slightly from the ones Excalidraw bundles, for example Liberation Sans 2.x instead of 1.x] → Metric-compatible by design; a drawing may differ by a few pixels from excalidraw.com. Accepted.
+- [Excalifont's upstream licence is stated inconsistently (OFL on the page body, MIT in the page's meta, no licence in the file's name table)] → We do not redistribute it, so either licence allows the user's download. Task 1.1 records which licence file the upstream release carries.
+- [Users of the npm package do not run make] → The README's Fonts section lists the same sources; a missing font still falls back as today.
+- [`fc-cache` or `unzip` missing] → `make fonts` checks with the Makefile's `need` helper and names the package to install.
+
+## Open Questions
+
+- Whether Excalifont has a versioned release asset; if not, a pinned commit's raw URL is used. Task 1.1 decides.

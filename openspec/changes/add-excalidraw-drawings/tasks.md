@@ -7,9 +7,8 @@
 
 ## 2. Fonts
 
-- [ ] 2.1 Vendor the Latin-subset `.woff2` files of every Excalidraw font family from the `@excalidraw/excalidraw` package (install it in a scratch folder, not in this project) into `fonts/excalidraw/`, with each family's OFL text and a README naming the package version. Verify by listing the files and recording their total size in design.md.
-- [ ] 2.2 Write `styles/excalidraw-fonts.css` (one `@font-face` per file, `Helvetica` mapped to Liberation Sans), import it from the theme's CSS, and add `fonts` to `files` in `package.json`. Verify in the dev server that a test `<svg>` with `font-family="Excalifont"` text renders in Excalifont with the network blocked, and that only the used faces are requested (browser network panel or a request log).
-- [ ] 2.3 Update the README Fonts section: the theme still loads no web fonts and TeX Gyre Pagella and DejaVu Sans Mono are still installed on the computer, but the Excalidraw fonts come with the package. Verify `make lint-md` passes and `npm pack --dry-run` lists the font and licence files.
+- [ ] 2.1 Compare every `font-family` value recorded in task 1.1 with the Excalidraw families in `fonts.txt` from `add-make-fonts`, and add a line there for any family it lacks. Verify, after `make fonts`, that a test `<svg>` with `font-family="Excalifont"` text renders in Excalifont in the dev server with the network blocked.
+- [ ] 2.2 Name the Excalidraw fonts in the README Fonts section that `add-make-fonts` rewrites: installed by `make fonts`, not shipped. Verify `make lint-md` passes and `npm pack --dry-run` lists no font file.
 
 ## 3. SVG cleaning and lookup
 
@@ -31,7 +30,7 @@
 
 - [ ] 6.1 Add a drawing slide to `example.md`, regenerate the screenshots with `npm run screenshot`, and verify the new screenshot shows the figure with its caption in the Excalidraw font.
 - [ ] 6.2 Document the component and the `src` forms in `README.md` and the plugin's auto-export setting, the embed forms and the stale/missing warnings in `docs/obsidian.md`; verify `make lint-md` passes and that every attribute in the text matches the component.
-- [ ] 6.3 Run `npm test` and `npm run build` and verify both pass with the new files, that an exported PDF of the example deck shows the drawing in the Excalidraw font, and that `npm pack --dry-run` includes `components/Excalidraw.vue`, `setup/excalidraw.ts` and `fonts/`.
+- [ ] 6.3 Run `npm test` and `npm run build` and verify both pass with the new files, that an exported PDF of the example deck shows the drawing in the Excalidraw font, and that `npm pack --dry-run` includes `components/Excalidraw.vue` and `setup/excalidraw.ts` and no font file.
 
 ## Workflow follow-up
 
