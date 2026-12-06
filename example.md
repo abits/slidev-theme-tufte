@@ -108,3 +108,20 @@ flowchart LR
 
 Mermaid's `neutral` theme in the slide's serif.
 
+
+---
+layout: notes
+---
+
+## Notes beside the slide
+
+Median response time fell from 420 ms to 180 ms across four releases.
+
+The `notes` layout sets the speaker notes in the margin, so a printed deck reads like a handout.
+
+<!--
+The drop came from **caching**, not faster servers. See the [release notes](https://github.com/abits/slidev-theme-tufte/releases) for the details.
+
+- 0.1: no cache
+- 0.2: response cache
+-->

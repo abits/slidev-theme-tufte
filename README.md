@@ -48,6 +48,7 @@ These are the slides of [`example.md`](example.md), which also serves as a quick
 ![Section](screenshots/7.png)
 ![Code](screenshots/8.png)
 ![Mermaid diagram](screenshots/9.png)
+![Speaker notes in the margin](screenshots/10.png)
 
 ## The ideas behind it
 
@@ -101,7 +102,7 @@ All text is set in [TeX Gyre Pagella](https://www.gust.org.pl/projects/e-foundry
 
 ### Layouts
 
-The theme comes with five layouts:
+The theme comes with six layouts:
 
 | Layout | What it is for |
 |---|---|
@@ -110,6 +111,9 @@ The theme comes with five layouts:
 | `statement` | A single complete sentence in large type, as an alternative to a bullet list. Use `<small>` for a source line. |
 | `section` | A divider between parts of a talk, with a large italic title at the bottom left. |
 | `fullwidth` | Wide figures, diagrams, tables and small multiples. Here the `::margin::` text is placed below the content as a caption. |
+| `notes` | Like `default`, but the margin shows the slide's own speaker notes, so a printed or exported deck reads like a handout. A `::margin::` section takes precedence over the notes, and a slide with neither looks like `default`. |
+
+The `notes` layout puts the speaker notes on the slide itself, so on those slides the audience reads them too. Use it for decks you hand out, not for notes you want to keep to yourself. Presenter view still shows the notes as usual.
 
 Slidev's built-in layouts, such as `center`, `quote` or `two-cols`, keep working and pick up the theme's typography.
 
