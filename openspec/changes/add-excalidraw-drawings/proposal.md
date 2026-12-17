@@ -10,14 +10,14 @@ Excalidraw is the usual tool for the sketches that go with a talk, and it is bui
 - Add a Markdown transformer step that fills the component from a file. `<Excalidraw src="drawing.svg" caption="…" />` reads the file in Node and inlines the SVG, so dev, build and export behave identically and nothing is fetched at run time.
 - Make Obsidian embeds work: `![[drawing.excalidraw]]`, `![[drawing.excalidraw.md]]` and `![[drawing.svg]]` resolve to the drawing's exported SVG through the existing vault lookup.
 - Clean the SVG on the way in: remove scripts, event handlers, remote references and remote `@font-face` rules, so a drawing never makes a network request.
-- Ship Excalidraw's fonts with the theme: every font family Excalidraw ships as a file (Latin subsets only), as local files with their OFL licences and `@font-face` rules, so drawings keep their hand-drawn text offline and in PDF export. A font is loaded only when a drawing on a slide uses it.
+- Keep the drawing's own font families. The theme ships no font files: like TeX Gyre Pagella, the Excalidraw fonts are installed on the computer, by `make fonts` (change `add-make-fonts`) or by hand, so drawings keep their hand-drawn text offline and in PDF export. A font the SVG embeds as a `data:` URI is kept.
 - A drawing whose SVG export is missing or older than the scene shows a visible placeholder and prints a warning that says how to export it; it does not fail the build.
 - Document it (README, `docs/obsidian.md`), add an example drawing to the example vault and deck.
 
 Assumptions (the request was one line; recorded instead of asked):
 
 - "Based on SVG" means v1 draws the SVG that Excalidraw already exports (`excalidraw.com` "Export image → SVG", or the Obsidian plugin's auto-export, which writes `Name.excalidraw.svg` beside the drawing). Rendering a scene (`.excalidraw` JSON or `.excalidraw.md`) directly into SVG is out of scope, see design.md.
-- Drawings use Excalidraw's own fonts, bundled in the package. Only the Latin subsets are shipped, so text outside Latin falls back to a system font. This is a deliberate change from the theme's "fonts are installed on the computer" rule, limited to these files: they are local, there is still no web font provider.
+- Drawings use Excalidraw's own fonts, installed on the computer like the theme's other fonts; where one is missing, the text falls back to the drawing's own fallback list. The package bundles no fonts: the files in `@excalidraw/excalidraw` carry no licence texts and partly inconsistent licence metadata, so this project does not redistribute them (decided 2026-12-06, see `add-make-fonts`).
 
 ## Capabilities
 
@@ -34,6 +34,6 @@ None. `openspec/specs/` is empty, so the Obsidian embeds are not yet covered by 
 - New `components/Excalidraw.vue` and `setup/excalidraw.ts`; `setup/transformers.ts` and `setup/obsidian.ts` call it. A small CSS block in `styles/tufte.css`.
 - Tests in `test/` for the SVG cleaning, file lookup and embed rewriting (`npm test`).
 - `examples/vault` gains a drawing and its SVG export; `example.md` gains a slide; screenshots regenerate.
-- New `fonts/excalidraw/` (vendored `.woff2` files and OFL licence texts) and `styles/excalidraw-fonts.css`; `package.json` `files` gains `fonts`, so the package grows by the size of the subsets (measured in task 2.1).
+- No font files in the package; `add-make-fonts` lists the Excalidraw families among the fonts it installs.
 - `README.md` (components, Obsidian, and the Fonts section, which says the theme loads no web fonts) and `docs/obsidian.md`; no new npm dependency.
 - Behavior change: `![[x.excalidraw.md]]` no longer pastes the note text onto the slide.
