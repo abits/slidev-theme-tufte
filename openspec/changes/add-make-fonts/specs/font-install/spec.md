@@ -31,6 +31,10 @@ The fonts SHALL be installed into the user font folder (`~/.local/share/fonts/sl
 - **WHEN** `make fonts` has run and the user runs `make export`
 - **THEN** the PDF's text is set in TeX Gyre Pagella and its code in DejaVu Sans Mono
 
+#### Scenario: Font published only as WOFF2
+- **WHEN** a download in `fonts.txt` is a `.woff2` file, such as Excalifont
+- **THEN** it is verified against its checksum, decompressed to `.ttf` on the computer, and only the `.ttf` is installed, so that browsers use it as a system font
+
 #### Scenario: Custom folder
 - **WHEN** a user runs `make fonts FONTS_DIR=/tmp/f`
 - **THEN** the files are installed into `/tmp/f` and nowhere else

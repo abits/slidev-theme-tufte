@@ -30,5 +30,5 @@ None in `openspec/specs/`. The `make-workflows` help lists the new target by its
 - New `fonts.txt` (manifest) and `scripts/fonts.sh` (download, verify, install), a `fonts` target in the `Makefile`, `.cache/` in `.gitignore`.
 - Tests in `test/` for the manifest parsing and the checksum failure, with downloads mocked.
 - `README.md` (Fonts section, Licences section), `intend.md` (Constraints), `docs/obsidian.md` (link to the Fonts section stays valid).
-- Needs `curl`, `unzip` and `sha256sum` or `shasum` on the computer; `fc-cache` on Linux. No new npm dependency.
+- Needs `curl`, `unzip`, `woff2_decompress` and `sha256sum` or `shasum` on the computer; `fc-cache` on Linux. No new npm dependency.
 - No change to the npm package's contents or to `styles/`.
