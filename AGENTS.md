@@ -19,6 +19,7 @@ Read `intend.md` for the current problem, goals, and constraints before proposin
 `make` lists every target; use the targets, not raw `npm run` commands.
 
 - `make dev` serves `example.md`; `make build` builds it; `make vault` serves the example vault's talk.
+- `make fonts` installs the fonts listed in `fonts.txt`; run it before `make export` or `make screenshot` on a fresh computer.
 - `make test` runs the tests; `make lint-md` lints prose (`markdownlint-cli2`); `make check` runs both plus the build.
 - `make screenshot` re-renders `screenshots/`.
 - `make spec-validate` validates the OpenSpec changes and specs.

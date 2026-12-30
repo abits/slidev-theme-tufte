@@ -3,7 +3,7 @@
 # Needs GNU make and a POSIX shell.
 
 .DEFAULT_GOAL := help
-.PHONY: help install install-browser dev build export screenshot vault clean clean-all \
+.PHONY: help install install-browser fonts dev build export screenshot vault clean clean-all \
 	test lint-md check spec-list spec-validate sync-issues pack release publish
 
 DECK ?= example.md
@@ -11,6 +11,7 @@ PORT ?=
 CHROMIUM ?=
 BUMP ?=
 CONFIRM ?=
+FONTS_DIR ?=
 
 port_flag = $(if $(PORT),--port $(PORT))
 browser_flag = $(if $(CHROMIUM),--executable-path $(CHROMIUM))
@@ -31,6 +32,14 @@ install: ## Install dependencies (again)
 
 install-browser: node_modules ## Install Playwright's Chromium for export and screenshots
 	npx playwright install chromium
+
+fonts: ## Install the theme's fonts for your user account: FONTS_DIR=folder to use another folder
+	@$(call need,curl,https://curl.se)
+	@$(call need,unzip,apt install unzip)
+	@$(call need,woff2_decompress,apt install woff2 or brew install woff2)
+	@command -v sha256sum >/dev/null || $(call need,shasum,it comes with Perl)
+	@test "$$(uname -s)" != Linux || $(call need,fc-cache,apt install fontconfig)
+	@FONTS_DIR="$(FONTS_DIR)" bash scripts/fonts.sh
 
 # Usage
 
@@ -64,7 +73,7 @@ test: node_modules ## Run the tests
 # Skips the files `openspec init` generates (`openspec update` overwrites them)
 # and the Slidev/Obsidian deck sources, which are slide syntax, not prose.
 lint-md: ## Lint the prose
-	npx --yes markdownlint-cli2 "**/*.md" "#node_modules" "#.agents/skills/**" "#.claude/skills/**" "#example.md" "#examples/**"
+	npx --yes markdownlint-cli2 "**/*.md" "#node_modules" "#.cache" "#.agents/skills/**" "#.claude/skills/**" "#example.md" "#examples/**"
 
 check: test lint-md build ## Run tests, prose lint and build, stopping at the first failure
 
