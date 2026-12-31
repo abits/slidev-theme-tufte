@@ -32,7 +32,8 @@
     "dev": "slidev example.md",
     "build": "slidev build example.md",
     "export": "slidev export example.md --per-slide",
-    "screenshot": "slidev export example.md --format png --output screenshots",
+    "screenshot": "slidev export example.md --format png --output dist/screenshots",
+    "postscreenshot": "cp dist/screenshots/*.png screenshots/",
     "test": "node --test test/obsidian.test.ts"
   },
   "devDependencies": {
