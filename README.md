@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/slidev-theme-tufte?color=a00000&label=)](https://www.npmjs.com/package/slidev-theme-tufte)
 
-This [Slidev](https://sli.dev) theme keeps out of the way of your content. It follows the ideas of Edward Tufte's *The Visual Display of Quantitative Information* and his later books.
+This [Slidev](https://sli.dev) theme follows the ideas of Edward Tufte's *The Visual Display of Quantitative Information* and his later books.
 
 Slides are set in one serif typeface on warm off-white paper. A margin column holds notes and sources, as in Tufte's own books. Decoration that does not help the reader is left out.
 
@@ -28,7 +28,7 @@ The theme needs Slidev 52 or later. The Slidev documentation explains [how theme
 
 ## Slides from Obsidian notes
 
-You can present a note from an [Obsidian](https://obsidian.md) vault directly. The theme understands the Obsidian syntax a note usually contains. So the same file reads well in Obsidian and becomes Tufte slides in Slidev:
+You can present a note from an [Obsidian](https://obsidian.md) vault directly. The theme translates the Obsidian syntax a note usually contains, so the same file works as a note and as a deck:
 
 - `![[chart.png|480]]` embeds an image from anywhere in the vault.
 - `![[Other note#Heading]]` embeds the text of another note.
@@ -43,7 +43,7 @@ Put Slidev and the theme into a hidden `.slidev` folder in the vault. Then previ
 
 ## Screenshots
 
-These are the slides of [`example.md`](example.md), a quick tour of everything the theme can do.
+These are the slides of [`example.md`](example.md), which shows the theme's layouts and components.
 
 ![Cover](screenshots/1.png)
 ![Statement](screenshots/2.png)
@@ -58,9 +58,9 @@ These are the slides of [`example.md`](example.md), a quick tour of everything t
 
 ## The ideas behind it
 
-Tufte's central argument is simple: a slide, a chart or a page exists to show evidence. Everything else on it competes for the reader's attention.
+For Tufte, a slide, a chart or a page exists to show evidence, and everything else on it competes for the reader's attention.
 
-Most presentation software adds frames, gradients, logos and animations by default. This theme makes the Tufte way the default instead. A deck in plain Markdown already looks calm and readable.
+Most presentation software adds frames, gradients, logos and animations by default. This theme starts without them, so a deck in plain Markdown needs no cleaning up.
 
 ### Show the data
 
@@ -72,15 +72,15 @@ Headers, footers and page numbers are off by default too. The theme offers them 
 
 Tufte measures a graphic by its *data-ink ratio*, the share of the ink that represents data. The theme removes the rest wherever it can.
 
-Tables get just three horizontal rules: above the header, below it and at the bottom. There are no vertical lines, grids or striped rows. Code blocks get a thin line on the left instead of a coloured box. The bar chart component draws only bars and labels, without an axis, gridlines or a legend.
+Tables have three horizontal rules, above the header, below it and at the bottom, but no vertical lines or striped rows. Code blocks get a thin line on the left instead of a coloured box. The bar chart component draws only bars and labels, without an axis, gridlines or a legend.
 
 ### No chartjunk
 
-Shadows, gradients, 3-D effects and colour for its own sake make a chart harder to read. So Mermaid diagrams use Mermaid's `neutral` theme, in greys and in the same serif as the text. Code is highlighted with Shiki's restrained `min-light` theme.
+Shadows, gradients, 3-D effects and colour for its own sake make a chart harder to read. So Mermaid diagrams use Mermaid's `neutral` theme, in greys and in the same serif as the text. Code is highlighted with Shiki's `min-light` theme, which uses few colours.
 
 ### Colour means something
 
-The palette is dark ink on warm paper, plus a single red. The red is for the one thing a slide is about, such as the latest value in a sparkline. Because it is the only colour, it stands out wherever you use it.
+The palette is dark ink on warm paper, plus a single red. The red is for the one thing a slide is about, such as the latest value in a sparkline. It stands out because the theme has no other accent colour.
 
 ### Be honest about scale
 
@@ -88,31 +88,31 @@ The bars in `<Bars>` always start at zero, so a bar's length is proportional to 
 
 ### Label things where they are
 
-Names and values stand right next to the marks they belong to. Nobody should have to look back and forth between a chart and a legend to decode a colour.
+Names and values stand next to the marks they belong to, so the reader does not have to match colours against a legend.
 
 ### Put words and graphics together
 
-Tufte invented the *sparkline*, a word-sized chart that sits inside a sentence. With `<Sparkline>` you can write "response times fell from 43.7 s to 11.2 s" and put the trend right after the numbers. The reader sees the shape of the change while reading about it.
+Tufte invented the *sparkline*, a word-sized chart that sits inside a sentence. With `<Sparkline>` you can write "response times fell from 43.7 s to 11.2 s" and put the trend right after the numbers.
 
 ### Small multiples
 
-To compare many cases, Tufte draws the same small chart once for each. They share one design and one scale and stand next to each other. So the eye can compare them at a glance. The `multiples` class arranges such a grid for you.
+To compare many cases, Tufte draws the same small chart once for each. The charts share one design and one scale, so any difference between them comes from the data. The `multiples` class arranges them in a grid.
 
 ### Write sentences, not bullet points
 
-Bullet outlines chop reasoning into fragments and hide how the points relate. That is Tufte's case in *The Cognitive Style of PowerPoint*. The `statement` layout is the alternative: one complete sentence in large type that makes a point on its own.
+In *The Cognitive Style of PowerPoint*, Tufte argues that bullet outlines chop reasoning into fragments and hide how the points relate. The `statement` layout sets one complete sentence in large type instead.
 
-Lists still work. They are styled quietly, with an en dash and little indentation, so they do not dominate the slide.
+Lists still work, with an en dash as the marker and little indentation.
 
 ### Use the margin
 
-Tufte's books put sidenotes, sources and captions in a wide outer margin, not in footnotes at the end. Each note stands right next to the text it refers to. Add a `::margin::` section to any slide to get such a column.
+Tufte's books put sidenotes, sources and captions in a wide outer margin, not in footnotes at the end. That way a note sits beside the text it refers to. Add a `::margin::` section to a slide to get such a column.
 
 ### Set the type for reading
 
 All text is set in [TeX Gyre Pagella](https://www.gust.org.pl/projects/e-foundry/tex-gyre/pagella), a free version of Palatino. It comes close to the typefaces in Tufte's books.
 
-Numbers in running text use old-style figures, which blend into the text. Numbers in tables use lining, equal-width figures, so the columns line up. Headings are not bold, and a line of text holds about 65 characters, a comfortable length for reading.
+Numbers in running text use old-style figures, which blend into the text. Numbers in tables use lining, equal-width figures, so the columns line up. Headings are not bold, and a line of text holds about 65 characters.
 
 ## Usage
 
@@ -129,7 +129,7 @@ The theme comes with six layouts:
 | `fullwidth` | Wide figures, diagrams, tables and small multiples. The `::margin::` text becomes a caption below the content. |
 | `notes` | Like `default`, but the margin shows the slide's speaker notes, so an exported or printed deck reads like a handout. A `::margin::` section takes precedence over the notes. A slide with neither looks like `default`. |
 
-The `notes` layout puts the speaker notes on the slide itself, so the audience reads them too. Use it for decks you hand out, not for notes you want to keep to yourself. Presenter view still shows the notes as usual.
+The `notes` layout puts the speaker notes on the slide itself, so the audience reads them too. Use it for decks you hand out, and keep private notes off those slides. Presenter view still shows the notes as usual.
 
 Slidev's built-in layouts, such as `center`, `quote` or `two-cols`, keep working and take on the theme's typography.
 
@@ -167,7 +167,7 @@ over seven releases, mostly thanks to the new <span class="accent">render cache<
 Medians of 1,200 requests per release. Source: production logs.
 ```
 
-Without `::margin::`, the slide has a single column at a comfortable reading width.
+Without `::margin::`, the slide has a single text column.
 
 #### Statement
 
@@ -214,9 +214,9 @@ You can add an optional line underneath, which is set in grey.
 
 ### Header and footer
 
-Leave headers and footers out unless your audience needs them. Tufte discourages anything on a slide that carries no evidence. Running heads repeat on every slide and say nothing about the content. So they are off by default, and the example deck does without them.
+Leave headers and footers out unless your audience needs them. Running heads repeat on every slide and carry no evidence, which is what Tufte discourages. They are off by default, and the example deck does without them.
 
-Real decks sometimes need them anyway. A page number helps when people refer back to a slide in questions. An author line helps when slides get passed around as a PDF.
+Some decks need them anyway. A page number helps when people refer back to a slide in questions. An author line helps when slides get passed around as a PDF.
 
 Like the running heads in a book, a small line of text can appear at the top and bottom of each slide. It can hold the title of the talk, your name or the page number. Both lines are optional, and so are the left and right part of each. Set them up once in the headmatter:
 
