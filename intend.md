@@ -14,5 +14,5 @@ Default slide themes add decoration that competes with the content: gradients, l
 ## Constraints
 
 - Slidev 52 or later (`engines.slidev`); light colour scheme only.
-- Fonts are local (TeX Gyre Pagella, DejaVu Sans Mono), no web font provider.
+- Fonts are local (TeX Gyre Pagella, DejaVu Sans Mono), no web font provider. The npm package ships no font; `make fonts` fetches each from its own project.
 - Maintained by one person with Claude Code: conventions are enforced by tests, lint, and hooks rather than review alone.

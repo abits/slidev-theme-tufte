@@ -1,0 +1,50 @@
+# Fonts that `make fonts` installs, each from its own upstream project.
+#
+# Format:
+#   "## Family name as in the font file (licence)", then one line per download:
+#   sha256 url [member ...]
+#
+# Members are paths inside a .zip or .tar.gz. A line without members is a single file.
+# Files that are not fonts are licence texts. A family without one gets the text
+# embedded in its font.
+
+## TeX Gyre Pagella (GUST Font License)
+1fa1284bf30aefa1885ec5ce6c26b24d160104b331b1978a85a2a8b3c781737d https://www.gust.org.pl/projects/e-foundry/tex-gyre/pagella/tg_pagella-otf-2_609-31_03_2026.zip texgyrepagella-regular.otf texgyrepagella-italic.otf texgyrepagella-bold.otf texgyrepagella-bolditalic.otf
+5eb61bb836bb1845ef668717cb15b382e997748ce2629e4388cc5e4c3fa4e433 https://www.gust.org.pl/fonts/licenses/GUST-FONT-LICENSE.txt
+
+## DejaVu Sans Mono (Bitstream Vera licence)
+7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip dejavu-fonts-ttf-2.37/ttf/DejaVuSansMono.ttf dejavu-fonts-ttf-2.37/ttf/DejaVuSansMono-Oblique.ttf dejavu-fonts-ttf-2.37/ttf/DejaVuSansMono-Bold.ttf dejavu-fonts-ttf-2.37/ttf/DejaVuSansMono-BoldOblique.ttf dejavu-fonts-ttf-2.37/LICENSE
+
+# Excalidraw drawings use the families below.
+
+## Excalifont (SIL OFL 1.1)
+ee41ec4c06bfa0728665499de6f4b4019e7953119ab20b5aeb5917f1609c3b2a https://excalidraw.nyc3.cdn.digitaloceanspaces.com/fonts/Excalifont-Regular.woff2
+
+# Excalidraw calls this one "Virgil".
+## Virgil 3 YOFF (SIL OFL 1.1)
+9976295bfe709bdea64839a4d4e9a1d436dd6eb67538399a5a0e8b8fadbcf1cf https://raw.githubusercontent.com/excalidraw/virgil/3d4c829dc85b455d4646631ac52bc1517df04217/Virgil.woff2
+a3ac9cdc65ef304ffb095d8cc877ee93bf1bffa88269693cd42ddf001650ffd0 https://raw.githubusercontent.com/excalidraw/virgil/3d4c829dc85b455d4646631ac52bc1517df04217/LICENSE.md
+
+## Nunito (SIL OFL 1.1)
+bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207 https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/nunito/Nunito%5Bwght%5D.ttf
+580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65 https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/nunito/OFL.txt
+
+## Lilita One (SIL OFL 1.1)
+f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59 https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lilitaone/LilitaOne-Regular.ttf
+255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1 https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lilitaone/OFL.txt
+
+## Comic Shanns (MIT)
+a200082c82016d39f0518cd449d5fa5486db4a8ee4b978a10d4399a55a357d54 https://raw.githubusercontent.com/shannpersand/comic-shanns/b98eee0894464de98754d6c89ffdfb8c29ce9e45/v2/comic%20shanns.otf
+6a8855512749568a12153c13b328bb1b8d1eefb89e7b997777667c988db11055 https://raw.githubusercontent.com/shannpersand/comic-shanns/b98eee0894464de98754d6c89ffdfb8c29ce9e45/LICENSE
+
+# 2111.01 is a 25 MB download; 2404.23 and 2407.24 are 150 MB.
+## Cascadia Code (SIL OFL 1.1)
+51fd68176dffb87e2fbc79381aef7f5c9488b58918dee223cd7439b5aa14e712 https://github.com/microsoft/cascadia-code/releases/download/v2111.01/CascadiaCode-2111.01.zip ttf/static/CascadiaCode-Regular.ttf
+51882cd3cdba4e16f220f44ddb08a635c38c44ea6e0975db2574f4be6f958238 https://raw.githubusercontent.com/microsoft/cascadia-code/v2111.01/LICENSE
+
+## Assistant (SIL OFL 1.1)
+1c3b393884f8fb133a1b17f41d26178adae1050a4f86d7a429d1b5658c314fa3 https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/assistant/Assistant%5Bwght%5D.ttf
+7eaf6282cfab122b99ffd62a122fc27b6c3c8f2c65b56ff9b3a25badbc64887d https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/assistant/OFL.txt
+
+## Liberation Sans (SIL OFL 1.1)
+7191c669bf38899f73a2094ed00f7b800553364f90e2637010a69c0e268f25d0 https://github.com/liberationfonts/liberation-fonts/files/7261482/liberation-fonts-ttf-2.1.5.tar.gz liberation-fonts-ttf-2.1.5/LiberationSans-Regular.ttf liberation-fonts-ttf-2.1.5/LiberationSans-Italic.ttf liberation-fonts-ttf-2.1.5/LiberationSans-Bold.ttf liberation-fonts-ttf-2.1.5/LiberationSans-BoldItalic.ttf liberation-fonts-ttf-2.1.5/LICENSE

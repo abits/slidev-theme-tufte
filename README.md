@@ -359,7 +359,11 @@ The colours are CSS variables on `:root` in [`styles/tufte.css`](styles/tufte.cs
 
 ## Fonts
 
-The theme does not load any web fonts, so your slides look the same whether you are online or offline and when you export them to PDF. This means the fonts have to be installed on the computer you present or export from:
+The theme does not load any web fonts, so your slides look the same whether you are online or offline and when you export them to PDF. This means the fonts have to be installed on the computer you present or export from. The npm package contains no fonts.
+
+In a clone of this repository, `make fonts` installs them on Linux and macOS. It downloads each font from its own project, checks it against the SHA-256 in [`fonts.txt`](https://github.com/abits/slidev-theme-tufte/blob/main/fonts.txt) and copies it with its licence into your user font folder. `make fonts FONTS_DIR=folder` uses another folder. A second run works offline.
+
+If you installed the theme from npm, or work on Windows, install these two yourself:
 
 - [TeX Gyre Pagella](https://www.gust.org.pl/projects/e-foundry/tex-gyre/pagella) for text
 - [DejaVu Sans Mono](https://dejavu-fonts.github.io/) for code
@@ -370,7 +374,9 @@ apt install tex-gyre fonts-dejavu        # Debian, Ubuntu
 brew install --cask font-tex-gyre-pagella font-dejavu   # macOS
 ```
 
-Both fonts also come with TeX Live. If they are missing, the theme falls back to ETBembo, Palatino or Georgia, whichever is available.
+`make fonts` also installs the fonts Excalidraw uses: Excalifont, Virgil, Nunito, Lilita One, Comic Shanns, Cascadia Code, Assistant and Liberation Sans. The theme itself does not need them.
+
+Both text fonts also come with TeX Live. If they are missing, the theme falls back to ETBembo, Palatino or Georgia, whichever is available.
 
 ## Further reading
 
@@ -413,6 +419,7 @@ The theme does not include any third-party code or fonts. It refers to the follo
 - [Slidev](https://github.com/slidevjs/slidev), MIT license, which also provides [Shiki](https://github.com/shikijs/shiki) (MIT) with its `min-light` theme and [Mermaid](https://github.com/mermaid-js/mermaid) (MIT)
 - [TeX Gyre Pagella](https://www.gust.org.pl/projects/e-foundry/tex-gyre/pagella), GUST Font License
 - [DejaVu fonts](https://dejavu-fonts.github.io/License.html), Bitstream Vera license with public domain changes
+- The Excalidraw fonts that `make fonts` downloads, listed with their sources and licenses in [`fonts.txt`](https://github.com/abits/slidev-theme-tufte/blob/main/fonts.txt)
 
 ## License
 
