@@ -1,6 +1,6 @@
 # Agent team
 
-This project carries a small Claude Code sub-agent team taken from the [viber](https://github.com/abits/viber) scaffold. A theme has no backend, infrastructure or product roadmap of its own, so only the three roles that touch it are kept.
+Three Claude Code sub-agents work on this theme. They come from the [viber](https://github.com/abits/viber) scaffold. A theme has no backend, infrastructure or product roadmap of its own, so only the three roles that touch it are kept.
 
 ## Flow
 
@@ -20,13 +20,21 @@ This project carries a small Claude Code sub-agent team taken from the [viber](h
 
 ## How to invoke
 
-- `Task` tool with `subagent_type: <role>`
-- `@agent-<role>` shorthand in a Claude Code message (e.g. `@agent-designer`)
+- Use the `Task` tool with `subagent_type: <role>`.
+- Write `@agent-<role>` in a Claude Code message, for example `@agent-designer`.
 
 ## Plugins
 
-Each agent file lists optional plugins from the [`sethdford/claude-skills`](https://github.com/sethdford/claude-skills) marketplace. Add it once with `/plugin marketplace add sethdford/claude-skills`, then install what an agent file names.
+Each agent file lists optional plugins from the [`sethdford/claude-skills`](https://github.com/sethdford/claude-skills) marketplace. Add the marketplace once with `/plugin marketplace add sethdford/claude-skills`. Then install what an agent file names.
 
 ## Issue sync
 
-`/sync-issues` (or `make sync-issues`) mirrors every `- [ ] N.M Task text` line under `openspec/changes/*/tasks.md` into a GitHub Issue and keeps their state in step: ticked closes, un-ticked reopens, removed closes as orphan. Every issue is labelled `openspec` and `openspec/<change-id>`. A `PostToolUse` hook in `.claude/settings.json` runs the same sync in the background whenever a `tasks.md` is written. It needs `gh` (authenticated) and `jq`.
+`/sync-issues` mirrors every `- [ ] N.M Task text` line under `openspec/changes/*/tasks.md` into a GitHub Issue. `make sync-issues` does the same. Every issue is labelled `openspec` and `openspec/<change-id>`.
+
+The sync keeps the state in step:
+
+- A ticked task closes its issue.
+- An un-ticked task reopens it.
+- A removed task closes it as an orphan.
+
+A `PostToolUse` hook in `.claude/settings.json` runs the same sync in the background whenever a `tasks.md` is written. It needs `jq` and an authenticated `gh`.
